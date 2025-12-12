@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TravelGo — Discover Destinations</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <div class="logo">
+        <span class="logo-travel">Travel</span><span class="logo-go">Go</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <h1>Discover Beautiful Travel Destinations</h1>
+        <p class="lead">Dream. Explore. Travel. Find your next unforgettable place.</p>
+
+        <form id="searchForm" class="search-form" aria-label="Search destinations">
+          <input id="searchInput" type="search" placeholder="Search places, e.g. Zanzibar" aria-label="Search places" />
+          <select id="typeSelect" aria-label="Select type">
+            <option value="">All types</option>
+            <option value="Beach">Beach</option>
+            <option value="City">City</option>
+            <option value="Mountain">Mountain</option>
+            <option value="Safari">Safari</option>
+          </select>
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="destinations" class="container section">
+      <div class="section-header">
+        <h2>Popular Destinations</h2>
+        <p class="subtitle">Handpicked places with bright vibes — photos, short description and more.</p>
+      </div>
+
+      <div id="destGrid" class="grid">
+        <!-- Destination cards injected by JS -->
+      </div>
+
+      <div id="noResults" class="no-results" hidden>
+        <p>No destinations found. Try another search or clear filters.</p>
+        <button id="clearBtn" class="btn-ghost">Clear</button>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <h3>About TravelGo</h3>
+        <p>TravelGo is a simple destinations showcase built to inspire travel. Each destination features images, things to do and best times to visit.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h3>Contact Us</h3>
+          <p>Have questions about a destination? Send us a message and we'll get back to you.</p>
+          <ul class="contact-list">
+            <li>📍 Dar es Salaam, Tanzania</li>
+            <li>✉️ hello@travelgo.example</li>
+          </ul>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <label>
+            <span>Full name</span>
+            <input type="text" id="name" required placeholder="Your name" />
+          </label>
+
+          <label>
+            <span>Email</span>
+            <input type="email" id="email" required placeholder="you@example.com" />
+          </label>
+
+          <label>
+            <span>Message</span>
+            <textarea id="message" rows="5" required placeholder="Your message..."></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary">Send Message</button>
+          <p id="contactSuccess" class="success-message" hidden>Thank you — message sent (demo only).</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Destination Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <img id="modalImage" alt="" />
+        <div class="modal-text">
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc"></p>
+
+          <div class="modal-meta">
+            <p><strong>Type:</strong> <span id="modalType"></span></p>
+            <p><strong>Best time to visit:</strong> <span id="modalBest"></span></p>
+            <p><strong>Highlights:</strong> <span id="modalHighlights"></span></p>
+          </div>
+
+          <div class="modal-gallery" id="modalGallery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>TravelGo</h4>
+        <p>Colorful travel vibes — simple site demo.</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <nav>
+          <a href="#home">Home</a><br />
+          <a href="#destinations">Destinations</a><br />
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <p>Instagram • Facebook • X</p>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <small>© <span id="year"></span> TravelGo — Demo project</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
